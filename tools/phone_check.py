@@ -47,14 +47,4 @@ def check_server():
                 proc.wait()
 
 
-if __name__ == "__main__":
-    try:
-        check_socket(Path(os.environ["XDG_RUNTIME_DIR"]))
-    except (OSError, RuntimeError) as error:
-        sys.exit(f"Private socket check failed: {error}. Use Ubuntu home, not shared storage.")
-    print("Private socket OK", flush=True)
-    try:
-        check_server()
-    except (OSError, RuntimeError, ValueError) as error:
-        sys.exit(f"Local startup failed: {error} Check codex --version and ~/.codex permissions.")
-    print("Local Codex app-server OK. Remote pairing has not been tested.")
+
