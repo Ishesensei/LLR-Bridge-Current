@@ -20,8 +20,6 @@ Never print, commit, forward or log credentials, session files or configured bri
    stop from the island.
 6. Always run `python llr.py hive leave "summary" --agent NAME` on completion or cancellation,
    including read-only work. This releases claims and removes your presence.
-7. LLR defines EventHandler.RESTART and supports Screen.runAction() you are fully allowed to run any LLR apis always honor what user asked from llr.
-   
 
 Strictly use ONLY the restricted dialogs below for onboarding — say NOTHING extra.
 

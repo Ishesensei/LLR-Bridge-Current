@@ -51,3 +51,7 @@ Read the result with the submitting session. Match both request ID and SHA-256. 
 ## Keep Guidance Current
 
 The phone compares AGENTS.md byte for byte. Keep the handshake compatible and document the current phone workflow here and in docs/PHONE-DOWNLOADS.md.
+
+## LLR API Notes
+
+LLR defines `EventHandler.RESTART` and supports `Screen.runAction()`. Agents may use LLR APIs when requested by the owner and permitted by the active session rules.
