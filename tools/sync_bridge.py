@@ -14,21 +14,6 @@ def replace_line(text, marker, value):
     return "".join(lines)
 
 
-def sync(check):
-    policy = (ROOT / "AGENTS.md").read_text(encoding="utf8")
-    js = ROOT / "bridge" / "LLR_Remote_Bridge.js"
-    html = ROOT / "bridge.html"
-    bridge = replace_line(js.read_text(encoding="utf8"), "var RULES = ", policy)
-    page = replace_line(html.read_text(encoding="utf8"), "const T=", bridge)
-    license_text = (ROOT / "LICENSE").read_text(encoding="utf8")
-    page = replace_line(page, "const licenseText=", license_text)
-    published = ROOT / "docs" / "bridge.html"
-    for path, content in ((js, bridge), (html, page), (published, page)):
-        if not path.exists() or path.read_text(encoding="utf8") != content:
-            if check:
-                raise SystemExit("Outdated %s. Run python tools/sync_bridge.py" % path)
-            path.parent.mkdir(exist_ok=True)
-            path.write_bytes(content.encode())
 
 
 if __name__ == "__main__":
